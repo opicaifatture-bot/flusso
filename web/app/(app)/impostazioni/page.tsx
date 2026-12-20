@@ -5,6 +5,7 @@ import { emailConfigurata } from "@/lib/email";
 import { data as fmtData } from "@/lib/format";
 import type { Ruolo } from "@/lib/tipi";
 import { Avviso, Badge, Intestazione } from "@/components/ui";
+import { Azione } from "@/components/modulo";
 import { ModuloInviti, ModuloSede, ModuloTeam, RegistroAudit, VerificaAudit, type InvitoRiga } from "./moduli";
 import type { VoceAudit } from "./actions";
 
@@ -45,6 +46,12 @@ export default async function Impostazioni() {
       {permessi.impostazioni && (
         <>
           <Sezione titolo="Sede" testo="Dati del ristorante e soglia oltre la quale un aumento di prezzo viene segnalato."><ModuloSede sede={attivo} /></Sezione>
+          <Sezione titolo="Report mensile dei rincari" testo="Il giorno 1 di ogni mese i titolari ricevono una mail: quanto hai pagato in più il mese scorso per gli stessi prodotti e i 5 rincari più pesanti.">
+            <div className="flex items-center gap-3 text-[13px]">
+              <span>{attivo.report_rincari === false ? "Spento" : "Attivo"}</span>
+              <Azione rpc="imposta_report_rincari" parametri={{ p_ristorante_id: attivo.id, p_attivo: attivo.report_rincari === false }} etichetta={attivo.report_rincari === false ? "Attiva" : "Disattiva"} />
+            </div>
+          </Sezione>
           <Sezione titolo="Invita un collaboratore" testo="Invia un collegamento personale a scadenza. La persona crea da sé la propria password: tu non la vedi mai.">
             <ModuloInviti inviti={inviti ?? []} sede={attivo.nome} puoGruppo={titolareGruppo} emailAttiva={emailConfigurata()} />
           </Sezione>

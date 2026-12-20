@@ -14,7 +14,7 @@ export const sessione = cache(async () => {
 
   const [{ data: ristoranti }, { data: mr }, { data: mg }] = await Promise.all([
     supabase.from("ristoranti")
-      .select("id,nome,paese,valuta,partita_iva,soglia_anomalia_pct,soglia_anomalia_min_eur,gruppo_id,gruppi(id,nome)")
+      .select("id,nome,paese,valuta,partita_iva,soglia_anomalia_pct,soglia_anomalia_min_eur,report_rincari,gruppo_id,gruppi(id,nome)")
       .order("nome").returns<Ristorante[]>(),
     supabase.from("membri_ristorante").select("ristorante_id,ruolo").eq("user_id", user.id)
       .returns<{ ristorante_id: string; ruolo: Ruolo }[]>(),

@@ -17,7 +17,7 @@ export const TIPI_DOCUMENTO = ["Fattura", "DDT", "Nota di Credito", "Altro"] as 
 
 export type Ristorante = {
   id: string; nome: string; paese: string | null; valuta: string; partita_iva: string | null;
-  soglia_anomalia_pct: number; soglia_anomalia_min_eur: number; gruppo_id: string; gruppi: { id: string; nome: string } | null;
+  soglia_anomalia_pct: number; soglia_anomalia_min_eur: number; report_rincari?: boolean; gruppo_id: string; gruppi: { id: string; nome: string } | null;
 };
 
 export type Documento = {
