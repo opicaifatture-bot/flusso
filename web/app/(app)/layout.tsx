@@ -15,7 +15,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     supabase.from("allarmi").select("id", { count: "exact", head: true }).eq("ristorante_id", attivo.id).neq("stato", "risolto"),
   ]) : [null, null, null];
 
+  const demo = !!process.env.DEMO_EMAIL && user.email?.toLowerCase() === process.env.DEMO_EMAIL.toLowerCase();
   return (
+    <>
+    {demo && <div className="sticky top-0 z-50 bg-[#c58a4a] px-4 py-1.5 text-center text-xs font-medium text-black">Demo di Kitchen OS · Osteria di esempio con dati inventati · sola lettura</div>}
     <Shell
       email={user.email ?? ""}
       ruolo={ruolo}
@@ -40,5 +43,6 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
       )}
     </Shell>
+    </>
   );
 }
